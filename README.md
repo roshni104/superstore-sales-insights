@@ -1,35 +1,48 @@
 # Superstore Insights — Sales & Profitability Dashboard
 
-An original sales analytics application built with Python, Pandas, Plotly and Dash. It uses the retail dataset from Roshni's earlier Superstore project, with a redesigned dashboard, new analysis workflows, and tested interactive filters.
+An original retail analytics project that explores 9,994 sales records using Python, Pandas, Plotly and Dash.
 
-## Run locally
+## Open the dashboard
+
+**No installation:** [Browser dashboard (GitHub Pages)](https://roshni104.github.io/superstore-sales-insights/). GitHub Pages may take several minutes after a deployment to become reachable.
+
+If the hosted link is still building, open [index.html](index.html), download the raw file, and double-click it to open the interactive standalone edition in an up-to-date browser. The dataset is embedded, so no connection or Python server is required. The browser edition has single-select filters and JavaScript charts; the full Dash application below supports multi-select filters and Plotly charts.
+
+## Run the Python/Dash application locally
+
+Download the repository ZIP and extract it. Open a terminal inside the extracted project folder.
+
 ```bash
 python -m venv .venv
-# Activate .venv on your operating system
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS/Linux instead: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python app.py
 ```
-Open http://127.0.0.1:8050. On first run, the application retrieves the public `clean_superstore.csv` from the earlier [Superstore repository](https://github.com/roshnicodepedia/superstore-sales-dashboard). The cached file is not committed. To work offline or use a compatible file, place `clean_superstore.csv` alongside `app.py` or set the `SUPERSTORE_CSV` environment variable to its path.
+
+Keep the terminal running, then open http://127.0.0.1:8050 in your browser. This is a local address, not a public website. On first run the Python application retrieves the public `clean_superstore.csv` from the earlier [Superstore repository](https://github.com/roshnicodepedia/superstore-sales-dashboard). To use a compatible local file, place it beside `app.py` or set `SUPERSTORE_CSV` to its path.
 
 ## Features
+
 - Five dynamic KPIs: sales, profit, margin, unique orders and units.
-- Multi-select region, category and segment filters, plus a date range.
-- Six interactive charts: monthly trend, category comparison, region, segments, sub-category profit, and margin by discount band.
-- A data-driven insight and ranked summary.
-- Downloadable aggregated CSV respecting selected filters. Customer names and customer IDs are not included in the dashboard or export.
+- Region, category, segment and date filters.
+- Six charts: monthly trend, category performance, regional sales, segments, sub-category profit and margin by discount band.
+- Data-driven insights, ranked summary and aggregated CSV export.
 - Responsive layout, empty-data handling and loss-making profit highlights.
 
 ## Technical approach
-CSV ingestion and validation → date and numeric preprocessing → Pandas filtering/aggregation → Plotly figures → Dash reactive callback. The dashboard computes metrics from filtered data, including profit margin (profit / sales) and unique orders rather than line-item count.
+
+CSV ingestion and validation → Pandas preprocessing and aggregation → Plotly figures → Dash reactive callbacks. The standalone HTML edition embeds only the required, de-identified records and calculates filtered results in JavaScript.
 
 ## Test
+
 ```bash
 python app.py --self-test
 ```
-Tests cover KPI consistency, regional filtering, summary totals, chart generation, empty filters and Dash HTTP routes.
 
-## Stack
-Python, Pandas, Plotly Express and Graph Objects, Dash callbacks, HTML/CSS, data preprocessing, exploratory analysis and CSV export.
+Python tests cover KPIs, regional filtering, summary totals, chart generation, empty filters and Dash HTTP routes.
 
 ## Data and limitations
-The upstream dataset is the original public Superstore dataset in the author's earlier repository. This project does not duplicate its source code. The app validates the schema, uses aggregate figures, and omits customer-identifying fields. No prediction or inference about future sales is made.
+
+Based on the public Superstore retail dataset in the author's earlier repository. Customer names, customer IDs and addresses are omitted; the browser edition replaces order IDs with internal numbers. No prediction or inference about future sales is made.
